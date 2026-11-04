@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eureka — Local team AI workbench</title>
+  <meta name="description" content="Eureka is a local team AI workbench for Windows and the browser. Use AI to make sharing and collaboration easier.">
+  <meta name="theme-color" content="#f6f6f4">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var locale = localStorage.getItem("eureka-site-locale");
+        if (locale === "zh") {
+          document.documentElement.lang = "zh-CN";
+          document.documentElement.setAttribute("data-locale", "zh");
+        }
+        var theme = localStorage.getItem("eureka-site-theme");
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+      } catch (err) {}
+    })();
+  </script>
+  <style>
+    .zh { display: none; }
+    html[data-locale="zh"] .en { display: none; }
+    html[data-locale="zh"] .zh { display: revert; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到主要内容</span></a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <img class="logo-img" src="assets/logo.png" alt="" width="28" height="28">
+        <span class="wordmark">Eureka</span>
+      </a>
+      <nav id="site-nav" aria-label="Sections">
+        <a href="#product"><span class="en">Product</span><span class="zh">产品</span></a>
+        <a href="#features"><span class="en">Features</span><span class="zh">功能</span></a>
+        <a href="#start"><span class="en">Quick start</span><span class="zh">快速开始</span></a>
+      </nav>
+      <div class="tools">
+        <div class="seg" id="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-locale-set="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" data-locale-set="zh" aria-pressed="false" lang="zh-CN">中文</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3.5v2.2M12 18.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M3.5 12h2.2M18.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"/>
+            <circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </button>
+        <a class="gh" href="https://github.com/is-zoop/Eureka"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 4.77c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero" id="top">
+      <div class="hero-grid">
+        <div class="rise-in">
+          <p class="eyebrow"><span class="en">Local team AI workbench</span><span class="zh">本地团队AI工作台</span></p>
+          <h1>
+            <span class="en"><span class="line">Use AI to make sharing</span><span class="line">and collaboration easier.</span></span>
+            <span class="zh">使用AI，<br>让分享和协作更轻松</span>
+          </h1>
+          <p class="lede en">Eureka is a local AI workspace built on the <a href="https://github.com/earendil-works/pi">pi coding agent</a>, with a Windows desktop app and a browser interface. Ask it to read a project, edit code, and work with files; connect organization tools from the Haze marketplace; or turn repeated work into an automation app you can run again.</p>
+          <p class="lede zh">Eureka 是基于 <a href="https://github.com/earendil-works/pi">pi coding agent</a> 的本地 AI <span class="nowrap">工作台</span>，提供 Windows <span class="nowrap">桌面端</span>和<span class="nowrap">浏览器</span>界面。你可以让 AI 阅读项目、修改代码和<span class="nowrap">处理文件</span>，也可以连接组织提供的<span class="nowrap">业务工具</span>，把重复操作<span class="nowrap">做成可反复运行的自动化应用</span>。</p>
+          <div class="cta-row">
+            <a class="btn" href="https://github.com/is-zoop/Eureka/releases"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 2.5 6.7 1.7v5.6H1V2.5zm6.4-.9L15 .4v6.9H7.4V1.6zM1 8.7h5.7v5.6L1 13.5V8.7zm6.4 0H15V15.6l-7.6-1.2V8.7z"/></svg><span class="en">Download for Windows</span><span class="zh">下载 Windows 安装包</span></a>
+            <a class="btn btn-ghost" href="https://github.com/is-zoop/Eureka"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 4.77c.68.003 1.36.092 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="en">View on GitHub</span><span class="zh">在 GitHub 上查看</span></a>
+          </div>
+          <p class="fine">
+            <span class="en">Windows x64 installer (<code>Eureka_&lt;version&gt;_x64-setup.exe</code>). Node.js is included. <a class="nowrap" href="https://github.com/is-zoop/Eureka/blob/main/LICENSE">MIT license</a>.</span>
+            <span class="zh">Windows x64 安装包（<code>Eureka_&lt;version&gt;_x64-setup.exe</code>），已包含 Node.js。<a class="nowrap" href="https://github.com/is-zoop/Eureka/blob/main/LICENSE">MIT 许可证</a>。</span>
+          </p>
+        </div>
+        <div class="hero-mark rise-in delay">
+          <div class="logo-stage">
+            <span class="logo-ring" aria-hidden="true"></span>
+            <img class="logo-img hero-logo" src="assets/logo.png" alt="" width="248" height="248">
+            <span class="spark spark-a" aria-hidden="true"></span>
+            <span class="spark spark-b" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <figure class="shot reveal">
+        <div class="window">
+          <div class="window-bar" aria-hidden="true">
+            <span class="dots"><span></span><span></span><span></span></span>
+            <span>Eureka</span>
+          </div>
+          <img src="assets/screenshot-workspace.jpg" width="1280" height="720" alt="Current Eureka workspace with project files, a new task, and model selection." data-alt-en="Current Eureka workspace with project files, a new task, and model selection." data-alt-zh="当前 Eureka 工作台：项目文件导航、新建任务和模型选择。">
+        </div>
+        <figcaption>
+          <span class="en">Project files, a new task, and model selection.</span>
+          <span class="zh">项目文件、新建任务与模型选择。</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section id="product" class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">01 — <span class="en">Product</span><span class="zh">产品</span></p>
+          <h2><span class="en">What you can do</span><span class="zh">可以用来做什么</span></h2>
+        </div>
+        <div class="picker">
+          <div class="pick-list" role="tablist" aria-orientation="vertical" data-aria-en="Ways to use it" data-aria-zh="可以用来做什么" aria-label="Ways to use it">
+            <button type="button" class="pick-btn" id="tab-projects" role="tab" aria-selected="true" aria-controls="panel-projects" tabindex="0">
+              <span class="num">01</span>
+              <span class="label"><span class="en">Work on projects</span><span class="zh">处理项目任务</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-tools" role="tab" aria-selected="false" aria-controls="panel-tools" tabindex="-1">
+              <span class="num">02</span>
+              <span class="label"><span class="en">Use business tools</span><span class="zh">使用业务工具</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-reuse" role="tab" aria-selected="false" aria-controls="panel-reuse" tabindex="-1">
+              <span class="num">03</span>
+              <span class="label"><span class="en">Reuse repeated work</span><span class="zh">复用重复工作</span></span>
+            </button>
+          </div>
+          <div class="pick-stage">
+            <article class="detail is-shown" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
+              <h3><span class="en">Work on projects</span><span class="zh">处理项目任务</span></h3>
+              <p class="en">Choose a working directory. Ask Eureka to explain the code, trace a problem, or edit files. Tool calls stay visible in the conversation.</p>
+              <p class="zh">选择工作目录，让 AI 解释代码、排查问题或修改文件。工具调用会留在<span class="nowrap">对话中</span>，方便一起查看。</p>
+              <blockquote>
+                <span class="en">Read this project, explain its main modules, and identify the startup entry point.</span>
+                <span class="zh">阅读当前项目，告诉我主要模块分别负责什么，并指出启动入口。</span>
+              </blockquote>
+              <p class="hint en">File handling depends on the model, tools, and plugins you select.</p>
+              <p class="hint zh">文件处理能力取决于所选模型、工具和插件。</p>
+            </article>
+            <article class="detail" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools">
+              <h3><span class="en">Use business tools</span><span class="zh">使用业务工具</span></h3>
+              <p class="en">Sign in with Haze, then install the skills, MCP tools, or automation apps your organization shares. Select one in the conversation and keep working from there.</p>
+              <p class="zh">登录 Haze 后，安装组织分享的 Skill、MCP 工具或自动化应用，再在对话里选用。</p>
+              <blockquote>
+                <span class="en">Summarize the data in the files I select and save the result in the project directory.</span>
+                <span class="zh">根据我选择的文件，整理一份数据摘要，并把结果保存到项目目录。</span>
+              </blockquote>
+              <p class="hint en">A business query needs the matching plugin and your access rights.</p>
+              <p class="hint zh">业务查询需要对应插件，以及你的访问权限。</p>
+            </article>
+            <article class="detail" id="panel-reuse" role="tabpanel" aria-labelledby="tab-reuse">
+              <h3><span class="en">Reuse repeated work</span><span class="zh">复用重复工作</span></h3>
+              <p class="en">Describe a file, data, or website task. Eureka can draft an automation app, run a trial, and save it. Next time, fill in new parameters and run it again.</p>
+              <p class="zh">用自然语言描述文件整理、数据处理或网页操作。生成应用、试运行并保存后，下次填写参数即可再跑。</p>
+              <blockquote>
+                <span class="en">Create an automation app that takes a list of text, removes blanks and duplicates, sorts it, and exports JSON. Test it and check the output before I save it.</span>
+                <span class="zh">创建一个接收文本列表的自动化应用：去掉空项和重复项，排序后导出 JSON。先试运行并核对结果，再让我保存。</span>
+              </blockquote>
+              <p class="hint en">Authoring and website runs are still changing. Try a small sample first.</p>
+              <p class="hint zh">自动化创建和网页执行仍在迭代，请先用少量数据试运行。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">02 — <span class="en">Features</span><span class="zh">功能</span></p>
+          <h2><span class="en">Main features</span><span class="zh">主要功能</span></h2>
+        </div>
+        <div class="picker">
+          <div class="pick-list" role="tablist" aria-orientation="vertical" data-aria-en="Main features" data-aria-zh="主要功能" aria-label="Main features">
+            <button type="button" class="pick-btn" id="tab-chat" role="tab" aria-selected="true" aria-controls="panel-chat" tabindex="0">
+              <span class="num">01</span>
+              <span class="label"><span class="en">AI conversations</span><span class="zh">AI 对话</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-sessions" role="tab" aria-selected="false" aria-controls="panel-sessions" tabindex="-1">
+              <span class="num">02</span>
+              <span class="label"><span class="en">Projects and sessions</span><span class="zh">项目与会话</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-branches" role="tab" aria-selected="false" aria-controls="panel-branches" tabindex="-1">
+              <span class="num">03</span>
+              <span class="label"><span class="en">Conversation branches</span><span class="zh">对话分支</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-files" role="tab" aria-selected="false" aria-controls="panel-files" tabindex="-1">
+              <span class="num">04</span>
+              <span class="label"><span class="en">Files and Git</span><span class="zh">文件与 Git</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-models" role="tab" aria-selected="false" aria-controls="panel-models" tabindex="-1">
+              <span class="num">05</span>
+              <span class="label"><span class="en">Model configuration</span><span class="zh">多模型配置</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-plugins" role="tab" aria-selected="false" aria-controls="panel-plugins" tabindex="-1">
+              <span class="num">06</span>
+              <span class="label"><span class="en">Plugins and skills</span><span class="zh">插件与技能</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-apps" role="tab" aria-selected="false" aria-controls="panel-apps" tabindex="-1">
+              <span class="num">07</span>
+              <span class="label"><span class="en">Automation apps</span><span class="zh">自动化应用</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-desktop" role="tab" aria-selected="false" aria-controls="panel-desktop" tabindex="-1">
+              <span class="num">08</span>
+              <span class="label"><span class="en">Desktop workspace</span><span class="zh">桌面工作区</span></span>
+            </button>
+            <button type="button" class="pick-btn" id="tab-worktrees" role="tab" aria-selected="false" aria-controls="panel-worktrees" tabindex="-1">
+              <span class="num">09</span>
+              <span class="label"><span class="en">Git worktrees</span><span class="zh">Git worktree</span></span>
+            </button>
+          </div>
+          <div class="pick-stage">
+            <article class="detail is-shown" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+              <h3><span class="en">AI conversations</span><span class="zh">AI 对话</span></h3>
+              <p class="en">Stream the reply, the thinking, and each tool call. Choose a model and a thinking level, answer a clarification, or switch to plan mode before the work starts.</p>
+              <p class="zh">流式查看回复、思考和工具调用。可以选择模型和思考级别，回答澄清问题，或先用计划模式把任务理清。</p>
+              <p class="hint en">Tool presets are off, read-only, default, or full. Read-only is useful when you only want a look around.</p>
+              <p class="hint zh">工具预设有四种：关闭、只读、默认、全部。只想先了解项目时，用只读即可。</p>
+            </article>
+            <article class="detail" id="panel-sessions" role="tabpanel" aria-labelledby="tab-sessions">
+              <h3><span class="en">Projects and sessions</span><span class="zh">项目与会话</span></h3>
+              <p class="en">Conversations stay grouped by project. Resume one, rename it, export it, or delete it, and check how much context and usage it has taken.</p>
+              <p class="zh">历史对话按项目归在一起。可以继续、重命名、导出或删除，并查看上下文占用和用量。</p>
+            </article>
+            <article class="detail" id="panel-branches" role="tabpanel" aria-labelledby="tab-branches">
+              <h3><span class="en">Conversation branches</span><span class="zh">对话分支</span></h3>
+              <p class="en">Start a new session from an earlier message, or edit from a point inside the current one and switch between those branches.</p>
+              <p class="zh">可以从历史消息另开一个会话，也可以在当前会话里从某处改写，并在分支之间切换。</p>
+            </article>
+            <article class="detail" id="panel-files" role="tabpanel" aria-labelledby="tab-files">
+              <h3><span class="en">Files and Git</span><span class="zh">文件与 Git</span></h3>
+              <p class="en">Attach files, folders, and images. Browse the tree and the Git diff. Preview source, Markdown, images, audio, PDF, and DOCX.</p>
+              <p class="zh">可以引用文件、文件夹和图片，浏览项目树和 Git Diff，并预览源码、Markdown、图片、音频、PDF 和 DOCX。</p>
+            </article>
+            <article class="detail" id="panel-models" role="tabpanel" aria-labelledby="tab-models">
+              <h3><span class="en">Model configuration</span><span class="zh">多模型配置</span></h3>
+              <p class="en">Sign in to a provider or store an API key. Add a custom model, discover what the provider offers, and test the connection.</p>
+              <p class="zh">可以登录 Provider 或保存 API Key，添加自定义模型，发现上游模型，并测试连接是否可用。</p>
+            </article>
+            <article class="detail" id="panel-plugins" role="tabpanel" aria-labelledby="tab-plugins">
+              <h3><span class="en">Plugins and skills</span><span class="zh">插件与技能</span></h3>
+              <p class="en">Install from the Haze marketplace, manage plugins and skills, pick a capability in the composer, and check MCP status for this session.</p>
+              <p class="zh">从 Haze 插件市场安装，管理插件和技能，在输入框里选用，并查看当前会话的 MCP 状态。</p>
+            </article>
+            <article class="detail" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps">
+              <h3><span class="en">Automation apps</span><span class="zh">自动化应用</span></h3>
+              <p class="en">Create, trial-run, check, and save an app in chat. Run it from a form. Follow the canvas, logs, results, and downloads. Import or export a ZIP, or revise it with AI.</p>
+              <p class="zh">在对话里创建、试运行、校验并保存应用。之后用参数表单运行，查看画布、日志、结果和下载。也可以导入导出 ZIP，或交给 AI 修改。</p>
+            </article>
+            <article class="detail" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop">
+              <h3><span class="en">Desktop workspace</span><span class="zh">桌面工作区</span></h3>
+              <p class="en">Handle website tasks in the side browser. Keep separate browsing environments and login data. The app can sit in the system tray and update from inside.</p>
+              <p class="zh">网页任务放在侧边内置浏览器里处理。浏览环境和登录数据可以分开管理，并支持系统托盘和应用内更新。</p>
+              <p class="hint en">The interface is English or Simplified Chinese, in a light or dark theme.</p>
+              <p class="hint zh">界面支持简体中文和英文，以及浅色和深色主题。</p>
+            </article>
+            <article class="detail" id="panel-worktrees" role="tabpanel" aria-labelledby="tab-worktrees">
+              <h3><span class="en">Git worktrees</span><span class="zh">Git worktree</span></h3>
+              <p class="en">Create a working copy and switch to it. Sessions from different worktrees of the same repository stay under one project.</p>
+              <p class="zh">可以创建并切换工作副本。同一仓库里不同 worktree 的会话，仍归在同一个项目下。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="reveal">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">03 — <span class="en">Quick start</span><span class="zh">快速开始</span></p>
+          <h2><span class="en">Quick start</span><span class="zh">快速开始</span></h2>
+          <p class="section-lead">
+            <span class="en">Install the Windows app, or run the browser UI from source.</span>
+            <span class="zh">安装 Windows <span class="nowrap">桌面端</span>，或从源码打开<span class="nowrap">浏览器界面</span>。</span>
+          </p>
+        </div>
+        <div class="start-grid">
+          <article class="panel panel-invert">
+            <p class="step-no">01</p>
+            <h3><span class="en">Windows</span><span class="zh">Windows</span></h3>
+            <p class="en">The desktop app is the full workspace, including the <span class="nowrap">built-in</span> browser.</p>
+            <p class="zh">桌面端包含完整工作区，以及内置浏览器。</p>
+            <a class="btn" href="https://github.com/is-zoop/Eureka/releases"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 2.5 6.7 1.7v5.6H1V2.5zm6.4-.9L15 .4v6.9H7.4V1.6zM1 8.7h5.7v5.6L1 13.5V8.7zm6.4 0H15V15.6l-7.6-1.2V8.7z"/></svg><span class="en">Download installer</span><span class="zh">下载安装包</span></a>
+            <ol class="steps">
+              <li><span class="en">Install the Windows x64 setup package.</span><span class="zh">安装 Windows x64 安装包。</span></li>
+              <li><span class="en">Sign in with Haze, or skip login.</span><span class="zh">使用 Haze 登录，或先跳过登录。</span></li>
+              <li><span class="en">Add a model under Settings.</span><span class="zh">在设置里添加一个模型。</span></li>
+              <li><span class="en">Create a task, pick a folder, and describe the work.</span><span class="zh">新建任务，选择文件夹，写下需求。</span></li>
+            </ol>
+          </article>
+          <article class="panel">
+            <p class="step-no">02</p>
+            <h3><span class="en">From source</span><span class="zh">从源码启动</span></h3>
+            <p class="en">Node.js 22.19 or newer, plus npm and Git. A global pi install is not required.</p>
+            <p class="zh">需要 Node.js 22.19 或更高版本，以及 npm 和 Git。<br>不必全局安装 pi。</p>
+            <div class="terminal">
+              <div class="terminal-bar">
+                <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="terminal-title">terminal</span>
+                <button type="button" class="term-copy" data-copy="git clone https://github.com/is-zoop/Eureka.git&#10;cd Eureka&#10;npm install&#10;npm run dev">
+                  <span class="term-copy-text" data-en="Copy" data-zh="复制" data-en-done="Copied" data-zh-done="已复制">Copy</span>
+                </button>
+              </div>
+              <pre><code><span class="prompt" aria-hidden="true">$</span> git clone https://github.com/is-zoop/Eureka.git
+<span class="prompt" aria-hidden="true">$</span> cd Eureka
+<span class="prompt" aria-hidden="true">$</span> npm install
+<span class="prompt" aria-hidden="true">$</span> npm run dev</code></pre>
+            </div>
+            <p class="aside">
+              <span class="en">Open <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a>. Website automation needs the desktop app. Desktop builds also need Rust, the Windows C++ tools, and WebView2.</span>
+              <span class="zh">打开 <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a>。网页自动化需要桌面端。桌面开发还需要 Rust、Windows C++ 构建工具和 WebView2。</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <span class="wordmark">Eureka</span>
+        <p class="en">A local team AI workbench built on pi, with the original browser UI from pi-web. MIT license.</p>
+        <p class="zh">基于 pi 的本地团队 AI 工作台，浏览器界面源自 pi-web。<span class="nowrap">MIT 许可证</span>。</p>
+        <p class="tiny">© 2026 is-zoop</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/is-zoop/Eureka/releases"><span class="en">Releases</span><span class="zh">发布页</span></a>
+        <a href="https://github.com/is-zoop/Eureka/issues"><span class="en">Issues</span><span class="zh">问题反馈</span></a>
+        <a href="https://github.com/is-zoop/Eureka"><span class="en">Source</span><span class="zh">源代码</span></a>
+        <a href="https://github.com/is-zoop/Eureka/blob/main/LICENSE"><span class="en">MIT license</span><span class="zh">MIT 许可证</span></a>
+      </div>
+      <div class="footer-links">
+        <a class="en" href="https://github.com/is-zoop/Eureka/blob/main/README.md">README</a>
+        <a class="zh" href="https://github.com/is-zoop/Eureka/blob/main/README.zh-CN.md">README</a>
+        <a href="https://github.com/is-zoop/Eureka/blob/main/desktop/README.md"><span class="en">Desktop</span><span class="zh">桌面端</span></a>
+        <a href="https://github.com/earendil-works/pi">pi</a>
+        <a href="https://github.com/agegr/pi-web">pi-web</a>
+      </div>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
