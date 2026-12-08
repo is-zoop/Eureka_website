@@ -1,0 +1,11 @@
+{
+  "name": "eureka-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Eureka Official Website — Ancient Greek Hand-Drawn Light/Dark Design Previews",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}

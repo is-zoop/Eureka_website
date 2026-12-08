@@ -1,0 +1,18 @@
+# Local archives & design exploration drafts
+_archive/
+design-systems/
+DESIGN.md
+
+# Unused prototype images kept locally only
+assets/doodle-branches.jpg
+assets/doodle-hermes.jpg
+assets/doodle-hero.jpg
+assets/hero-day.jpg
+assets/hero-night.jpg
+assets/scene-*.jpg
+assets/screenshot-workspace.jpg
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+node_modules/

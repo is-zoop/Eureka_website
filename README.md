@@ -1,31 +1,36 @@
-# Eureka website
+# Eureka Website
 
-Static project site for [Eureka](https://github.com/is-zoop/Eureka). English is the default; the page includes a Simplified Chinese toggle. It is plain HTML, CSS, and JavaScript, with relative paths, so the same folder works when opened locally and when published on GitHub Pages under a project subpath.
+Official static website for [Eureka](https://github.com/is-zoop/Eureka) — a local AI team workbench built on pi coding agent.
 
-Language and theme are stored only in this browser (`eureka-site-locale`, `eureka-site-theme`). Latin text uses self-hosted [Plus Jakarta Sans](assets/fonts/OFL-PlusJakartaSans.txt). Chinese text uses the system sans (PingFang SC, HarmonyOS Sans SC, MiSans, Microsoft YaHei UI, or Noto Sans SC).
+- **Bilingual (EN / 中文)**: English by default with instant in-page Simplified Chinese switching.
+- **Day & Night Classical Greek Valley Backdrop**: Three pixel-aligned oil-painting landscapes (`Day`, `Golden Sunset`, `Starlit Night`) with smooth setting-sun / rising-moon transitions, daytime birds, nighttime meadow fireflies, and theme-color protective veils.
+- **Interactive Product Demo**: Four bilingual scenarios (`Home & Code`, `Extensions`, `Automation`, `Partner`) rendered natively in HTML/CSS/JS with zero build step.
+- **GitHub Pages Ready**: Plain static HTML, CSS, and ES Modules using relative paths, plus `.nojekyll` at the repository root.
 
-## Preview
+## Local Preview
 
-Open `index.html` in a browser, or serve this folder:
+```bash
+npm run dev
+```
+
+Or with Python:
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Then visit http://127.0.0.1:4173
+Then visit http://127.0.0.1:4173.
 
 ## Deploy to GitHub Pages
 
-1. Put these files at the root of a repository (or a branch): `index.html` must be at the top level, not inside another folder.
-2. Push the files. `.nojekyll` is included so GitHub Pages does not run Jekyll.
-3. In the repository, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**. Select that branch and the `/ (root)` folder.
-5. After deployment, the site is available at the Pages URL. A project site is served from a subpath such as `https://<user>.github.io/<repo>/`. Relative links keep working there.
+1. Keep `index.html` and `.nojekyll` at the root of the `main` branch.
+2. In **Settings → Pages**, choose **Deploy from a branch** → `main` → `/ (root)`.
+3. Relative paths work automatically under both root domains and `https://<user>.github.io/<repo>/`.
 
-You can switch the Pages source to GitHub Actions later. This folder does not include a workflow.
+---
 
-## 预览与部署
+## 中文说明
 
-页面默认是英文，可在页内切换到简体中文。直接用浏览器打开 `index.html`，或在本目录运行 `python3 -m http.server 4173` 后访问 http://127.0.0.1:4173 。
+[Eureka](https://github.com/is-zoop/Eureka) 官方网站纯静态站点：默认英文、支持一键切换简体中文；支持白昼/黑夜双模式及古典油画古希腊山谷的日落月升过渡、白天随机飞鸟与夜晚近景萤火虫，内含 4 个可交互工作台演示场景与 GitHub Releases 最新安装包同步。
 
-部署到 GitHub Pages 时，把本目录作为站点根目录（`index.html` 位于仓库根目录）。在仓库 **Settings → Pages** 中选择从分支的 `/ (root)` 发布。已包含 `.nojekyll`，因此 Pages 不会用 Jekyll 处理这些文件。项目站点会挂在类似 `https://<user>.github.io/<repo>/` 的子路径下，页面使用相对路径，可以正常访问。
+本地运行 `npm run dev` 后访问 http://127.0.0.1:4173 即可预览；推送到 `main` 分支根目录即可直接通过 GitHub Pages 发布。
