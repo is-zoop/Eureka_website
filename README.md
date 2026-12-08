@@ -23,9 +23,11 @@ Then visit http://127.0.0.1:4173.
 
 ## Deploy to GitHub Pages
 
-1. Keep `index.html` and `.nojekyll` at the root of the `main` branch.
-2. In **Settings → Pages**, choose **Deploy from a branch** → `main` → `/ (root)`.
-3. Relative paths work automatically under both root domains and `https://<user>.github.io/<repo>/`.
+This repository includes `.github/workflows/deploy-pages.yml` to publish automatically on every push to `main`:
+
+1. In GitHub repository **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
+2. Push to `main` (or trigger **Deploy Eureka Website to GitHub Pages** manually in the **Actions** tab).
+3. The site will publish to `https://is-zoop.github.io/Eureka_website/`.
 
 ---
 
